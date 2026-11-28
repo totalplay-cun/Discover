@@ -255,8 +255,22 @@ tailwind.config = {
     /* Botones del contenido: al pasar el mouse "respiran" (se agrandan un
        poco y regresan, en bucle), como los avisos de "presiona el botón". */
     main .btn-primary:hover,
-    main .btn-secondary:hover {
+    main .btn-secondary:hover,
+    main .btn-primary:focus-visible,
+    main .btn-secondary:focus-visible {
         animation: respira 1.8s ease-in-out infinite;
+    }
+    /* Navegación con teclado: la opción con foco se ve como al pasar el mouse */
+    .btn-secondary:focus-visible {
+        outline: none;
+        border-color: var(--signal);
+        background-color: rgba(240,78,152,0.06);
+        box-shadow: 0 0 0 2px var(--signal);
+    }
+    .btn-primary:focus-visible {
+        outline: 2px solid var(--signal);
+        outline-offset: 3px;
+        box-shadow: 0 8px 22px var(--signal-glow);
     }
     @keyframes respira {
         0%, 100% { scale: 1; }
@@ -874,13 +888,13 @@ tailwind.config = {
 <div class="font-body-sm text-body-sm text-ink text-center mb-8 bg-surface-container-high py-3 px-4 rounded-lg hidden" id="lead-summary"></div>
 <div class="space-y-4">
 <div>
-<input class="w-full bg-surface-container-high border border-outline-variant rounded-lg py-3 px-4 text-ink focus:border-signal focus:ring-1 focus:ring-signal outline-none" id="lead-nombre" data-i18n-placeholder="placeholder_nombre_opcional" placeholder="Nombre (opcional)" type="text">
+<input class="w-full bg-surface-container-high border border-outline-variant rounded-lg py-3 px-4 text-ink focus:border-signal focus:ring-1 focus:ring-signal outline-none" id="lead-nombre" enterkeyhint="send" onkeydown="if(event.key==='Enter'&amp;&amp;!event.isComposing){event.preventDefault();enviarWhatsapp();}" data-i18n-placeholder="placeholder_nombre_opcional" placeholder="Nombre (opcional)" type="text">
 </div>
 <div>
-<input class="w-full bg-surface-container-high border border-outline-variant rounded-lg py-3 px-4 text-ink focus:border-signal focus:ring-1 focus:ring-signal outline-none" id="lead-tel" data-i18n-placeholder="placeholder_tel_opcional" placeholder="Teléfono (opcional)" type="tel">
+<input class="w-full bg-surface-container-high border border-outline-variant rounded-lg py-3 px-4 text-ink focus:border-signal focus:ring-1 focus:ring-signal outline-none" id="lead-tel" enterkeyhint="send" onkeydown="if(event.key==='Enter'&amp;&amp;!event.isComposing){event.preventDefault();enviarWhatsapp();}" data-i18n-placeholder="placeholder_tel_opcional" placeholder="Teléfono (opcional)" type="tel">
 </div>
 <p class="font-label text-label text-ink-soft text-center mt-4"><span data-i18n="lead_aviso_pre">Al continuar aceptas nuestro</span> <button type="button" class="underline text-signal" data-i18n="lead_aviso_link" onclick="abrirAviso()">Aviso de Privacidad</button>.</p>
-<button class="btn-primary w-full rounded-lg py-3 font-body-lg text-body-lg flex justify-center items-center gap-2 mt-2" onclick="enviarWhatsapp()" type="button">
+<button class="btn-primary w-full rounded-lg py-3 font-body-lg text-body-lg flex justify-center items-center gap-2 mt-2" id="btn-enviar-wa" onclick="enviarWhatsapp()" type="button">
 <span class="material-symbols-outlined">send</span> <span data-i18n="btn_enviar_whatsapp">Enviar por WhatsApp</span>
 </button>
 </div>
@@ -1846,12 +1860,66 @@ function nextStep(stepNumber){
   document.getElementById('progress-fill').style.width = (((ORDEN_PASOS.indexOf(stepNumber) + 1) / ORDEN_PASOS.length) * 100) + '%';
   window.scrollTo({ top: 0, behavior: 'smooth' });
   actualizarBotonAtras();
+  preseleccionaPaso(stepNumber);
 }
+
+// ============ NAVEGACIÓN CON TECLADO ============
+// Al llegar a cada pantalla, su opción principal queda seleccionada (con
+// foco), así un Enter continúa. En las pantallas de opciones, las flechas
+// mueven la selección entre tarjetas.
+const conMouse = window.matchMedia('(hover: hover)').matches;   // en celular no se abre el teclado solo
+function preselecciona(el){
+  if(el) setTimeout(function(){ el.focus({ preventScroll: true }); }, 30);
+}
+function preseleccionaPaso(n){
+  const paso = document.getElementById('step-' + n);
+  if(!paso) return;
+  if(n === 2){
+    const cont = document.getElementById('btn-continuar-cobertura');
+    if(cont && !cont.classList.contains('hidden')) preselecciona(cont);
+    else if(conMouse) preselecciona(document.getElementById('input-colonia'));
+    return;
+  }
+  const opciones = [...paso.querySelectorAll('.grid > button')];
+  // La que ya había elegido (si regresa), o la primera.
+  let elegida = null;
+  if(n === 1 && estado.perfil) elegida = opciones.find(b => (b.getAttribute('onclick') || '').indexOf("'" + estado.perfil + "'") !== -1);
+  if(n === 3 && estado.quiereTV !== null) elegida = paso.querySelector('[data-tv="' + (estado.quiereTV ? 'si' : 'no') + (estado.conApps ? '-apps' : '') + '"]');
+  if(n === 4 && estado.opcion) elegida = opciones.find(b => (b.getAttribute('onclick') || '').indexOf("'" + estado.opcion + "'") !== -1);
+  preselecciona(elegida || opciones[0]);
+}
+// Flechas entre tarjetas: va a la tarjeta más cercana en esa dirección
+// (funciona igual con 1 o 2 columnas).
+document.addEventListener('keydown', function(e){
+  const dirs = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+  const d = dirs[e.key];
+  const actual = document.activeElement;
+  if(!d || !actual || !actual.matches('.step-container.active .grid > button')) return;
+  const r0 = actual.getBoundingClientRect();
+  const c0 = [r0.left + r0.width / 2, r0.top + r0.height / 2];
+  let mejor = null, mejorPuntaje = Infinity;
+  actual.parentElement.querySelectorAll(':scope > button').forEach(function(b){
+    if(b === actual) return;
+    const r = b.getBoundingClientRect();
+    const dx = r.left + r.width / 2 - c0[0], dy = r.top + r.height / 2 - c0[1];
+    const avance = dx * d[0] + dy * d[1];           // cuánto avanza en la dirección pedida
+    if(avance <= 1) return;
+    const lateral = Math.abs(dx * d[1]) + Math.abs(dy * d[0]);
+    const puntaje = avance + lateral * 2;
+    if(puntaje < mejorPuntaje){ mejorPuntaje = puntaje; mejor = b; }
+  });
+  if(mejor){
+    e.preventDefault();
+    mejor.focus();
+    mejor.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+});
 
 // ============ NAVEGACIÓN: LOGO Y BOTÓN "REGRESAR" GLOBAL ============
 // Lleva de vuelta al inicio (hero) desde cualquier pantalla: lo usan el
 // logo del nav y el enlace "Volver al inicio" del paso 1.
 function irInicio(){
+  preselecciona(document.getElementById('start-wizard-btn'));
   document.getElementById('wizard-section').classList.add('hidden');
   document.getElementById('results-section').classList.add('hidden');
   document.getElementById('lead-section').classList.add('hidden');
@@ -2106,6 +2174,13 @@ function cambiarTarjetaAnimada(){
     desliza(p.n, p.y0 - p.y1 + d, 0);
     desliza(p.v, 0, p.y1 - p.y0 - d);
   });
+
+  // Si el foco estaba en el contenido viejo (switch, "subes a…"), pasa al nuevo.
+  if(viejaGrid.contains(document.activeElement)){
+    const eraSwitch = document.activeElement.classList.contains('switch-apps');
+    const destino = eraSwitch ? nuevaGrid.querySelector('.switch-apps') : nuevaGrid.querySelector('.cot-cta');
+    if(destino) destino.focus({ preventScroll: true });
+  }
 
   // 2) Contenido: fundido cruzado con el anterior.
   nuevaGrid.classList.add('funde-entra');
@@ -2403,6 +2478,7 @@ function mostrarResultados(silencioso){
     });
     actualizarBotonAtras();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    preselecciona(document.querySelector('#grid-planes .cot-cta'));   // Enter → formulario
   }
 }
 
@@ -2430,6 +2506,7 @@ function showLeadForm(silencioso){
     aparecer(document.getElementById('lead-section'));
     actualizarBotonAtras();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    preselecciona(document.getElementById('btn-enviar-wa'));   // los datos son opcionales: Enter envía
   }
 }
 
@@ -2438,6 +2515,7 @@ function hideLeadForm(){
   document.getElementById('results-section').classList.remove('hidden');
   aparecer(document.getElementById('results-section'));
   actualizarBotonAtras();
+  preselecciona(document.querySelector('#grid-planes .cot-cta'));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -2596,6 +2674,8 @@ function eligeSugerencia(btn){
 
 // ============ ARRANQUE ============
 document.addEventListener('DOMContentLoaded', function(){
+  // Al abrir la página, "Comenzar" queda seleccionado: Enter empieza.
+  if(conMouse) preselecciona(document.getElementById('start-wizard-btn'));
   // Idioma: respeta lo guardado, si no, español por defecto.
   let idiomaGuardado = 'es';
   try { idiomaGuardado = localStorage.getItem('tp_idioma') || 'es'; } catch(e){}
