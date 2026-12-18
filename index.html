@@ -1866,17 +1866,16 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajustaTitul
 // Tomado de las tablas de oferta comercial de Totalplay (precio de "pronto pago").
 // Ajusta estos números cuando cambie la promoción vigente.
 // Paquetes SIN apps (oferta base de diciembre 2026).
-//   precioAntes + mesesPromo + promoHasta → precio normal tachado y el precio
-//   con descuento "× 5 meses" (150 y 250: $60 de descuento los primeros
-//   5 meses; promoción por tiempo limitado, vigente al 15 de diciembre).
+//   precioAntes + mesesPromo + promoHasta (opcional) → precio normal tachado
+//   y el precio con descuento "× N meses" para promociones por tiempo
+//   limitado. La de $60 en 150 y 250 (vigente al 15 de diciembre) ya terminó.
 //   appleTv → true = Apple TV incluido (sin apps de streaming).
 //   igualConApps → no hay versión sin apps (se usa la de CATALOGO_*_APPS y
-//   el switch "Con apps" no aparece). En 150 y 250 no se incluye Apple TV
-//   temporal: no es compatible con el descuento de $60.
+//   el switch "Con apps" no aparece).
 const CATALOGO_INTERNET = [
   {mb:100,   precio:399,  label:"100"},
-  {mb:150,   precio:400,  label:"150", precioAntes:460, mesesPromo:5, promoHasta:"15/12"},
-  {mb:250,   precio:500,  label:"250", precioAntes:560, mesesPromo:5, promoHasta:"15/12"},
+  {mb:150,   precio:460,  label:"150"},
+  {mb:250,   precio:560,  label:"250"},
   // 350 a 10 gigas sin apps (tarjetas oficiales): solo Apple TV incluido.
   {mb:350,   precio:660,  label:"350",      appleTv:true},
   {mb:500,   precio:830,  label:"500",      appleTv:true},
@@ -1886,8 +1885,8 @@ const CATALOGO_INTERNET = [
 ];
 const CATALOGO_TV = [
   {mb:100,   precio:490,  label:"100"},
-  {mb:150,   precio:539,  label:"150", precioAntes:599, mesesPromo:5, promoHasta:"15/12"},
-  {mb:250,   precio:639,  label:"250", precioAntes:699, mesesPromo:5, promoHasta:"15/12"},
+  {mb:150,   precio:599,  label:"150"},
+  {mb:250,   precio:699,  label:"250"},
   {mb:350,   precio:799,  label:"350",      appleTv:true},
   {mb:500,   precio:999,  label:"500",      appleTv:true},
   {mb:1000,  igualConApps:true},          // sin versión sin apps en las tarjetas
