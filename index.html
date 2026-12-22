@@ -313,8 +313,8 @@ tailwind.config = {
         pointer-events: none;
         background-color: color-mix(in srgb, var(--paper) 55%, transparent);
         background-image: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 55%, rgba(255,255,255,0) 100%);
-        -webkit-backdrop-filter: blur(6px) saturate(170%);
-        backdrop-filter: blur(6px) saturate(170%);
+        -webkit-backdrop-filter: blur(4px) saturate(170%);
+        backdrop-filter: blur(4px) saturate(170%);
         box-shadow:
             inset 0 0 7px 1px rgba(19,20,25,0.10),   /* sombra interior sutil */
             inset 0 1px 0 rgba(255,255,255,0.9),
@@ -327,8 +327,8 @@ tailwind.config = {
     :root.dark .nav-glass::before {
         background-color: color-mix(in srgb, var(--paper) 62%, transparent);
         background-image: linear-gradient(180deg, color-mix(in srgb, var(--paper) 45%, transparent) 0%, color-mix(in srgb, var(--paper) 15%, transparent) 55%, transparent 100%);
-        -webkit-backdrop-filter: blur(6px) saturate(140%);
-        backdrop-filter: blur(6px) saturate(140%);
+        -webkit-backdrop-filter: blur(4px) saturate(140%);
+        backdrop-filter: blur(4px) saturate(140%);
         box-shadow:
             inset 0 0 7px 1px color-mix(in srgb, var(--paper) 60%, transparent),   /* sombra interior (vidrios tintados) */
             inset 0 1px 0 rgba(255,255,255,0.14),
@@ -343,8 +343,8 @@ tailwind.config = {
         background-color: rgba(184,192,207,0.48);
         background-image:
             linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 40%);
-        -webkit-backdrop-filter: blur(6px) saturate(170%);
-        backdrop-filter: blur(6px) saturate(170%);
+        -webkit-backdrop-filter: blur(4px) saturate(170%);
+        backdrop-filter: blur(4px) saturate(170%);
         border-color: rgba(255,255,255,0.65);
         box-shadow:
             inset 0 0 7px 1px rgba(19,20,25,0.10),   /* sombra interior sutil */
@@ -377,8 +377,8 @@ tailwind.config = {
     nav .glass-menu, #sugerencias-colonia {
         background-color: color-mix(in srgb, var(--paper) 27.5%, transparent);
         background-image: linear-gradient(180deg, rgba(255,255,255,0.225) 0%, rgba(255,255,255,0.04) 55%, rgba(255,255,255,0) 100%);
-        -webkit-backdrop-filter: blur(6px) saturate(170%);
-        backdrop-filter: blur(6px) saturate(170%);
+        -webkit-backdrop-filter: blur(4px) saturate(170%);
+        backdrop-filter: blur(4px) saturate(170%);
         border-color: rgba(255,255,255,0.45);
         box-shadow:
             inset 0 0 7px 1px rgba(19,20,25,0.10),   /* sombra interior sutil */
@@ -391,8 +391,8 @@ tailwind.config = {
     :root.dark nav .glass-menu {
         background-color: rgba(255,255,255,0.05);
         background-image: none;
-        -webkit-backdrop-filter: blur(6px) saturate(140%);
-        backdrop-filter: blur(6px) saturate(140%);
+        -webkit-backdrop-filter: blur(4px) saturate(140%);
+        backdrop-filter: blur(4px) saturate(140%);
         border-color: rgba(255,255,255,0.07);
         box-shadow:
             inset 0 0 7px 1px color-mix(in srgb, var(--paper) 45%, transparent),   /* sombra interior */
@@ -403,8 +403,8 @@ tailwind.config = {
     :root.dark #sugerencias-colonia {
         background-color: color-mix(in srgb, var(--paper) 31%, transparent);
         background-image: linear-gradient(180deg, color-mix(in srgb, var(--paper) 22.5%, transparent) 0%, color-mix(in srgb, var(--paper) 7.5%, transparent) 55%, transparent 100%);
-        -webkit-backdrop-filter: blur(6px) saturate(140%);
-        backdrop-filter: blur(6px) saturate(140%);
+        -webkit-backdrop-filter: blur(4px) saturate(140%);
+        backdrop-filter: blur(4px) saturate(140%);
         border-color: rgba(255,255,255,0.07);
         box-shadow:
             inset 0 0 7px 1px color-mix(in srgb, var(--paper) 60%, transparent),   /* sombra interior (vidrios tintados) */
@@ -418,8 +418,8 @@ tailwind.config = {
     #aviso-modal .aviso-glass {
         background-color: transparent;   /* sin tinte: solo desenfoque y cantos de luz */
         background-image: none;
-        -webkit-backdrop-filter: blur(6px) saturate(170%);
-        backdrop-filter: blur(6px) saturate(170%);
+        -webkit-backdrop-filter: blur(4px) saturate(170%);
+        backdrop-filter: blur(4px) saturate(170%);
         border: 1px solid rgba(255,255,255,0.6);
         box-shadow:
             0 8px 30px rgba(20,25,40,0.08),
@@ -428,8 +428,8 @@ tailwind.config = {
     :root.dark #aviso-modal .aviso-glass {
         background-color: transparent;
         background-image: none;
-        -webkit-backdrop-filter: blur(6px) saturate(140%);
-        backdrop-filter: blur(6px) saturate(140%);
+        -webkit-backdrop-filter: blur(4px) saturate(140%);
+        backdrop-filter: blur(4px) saturate(140%);
         border-color: rgba(255,255,255,0.12);
         box-shadow:
             0 8px 30px rgba(0,0,0,0.35),
@@ -455,14 +455,14 @@ tailwind.config = {
     /* Sugerencias de colonia: mismo tinte que la cabecera (más que los menús),
        para que se lean bien sobre lo que tienen detrás. */
     #sugerencias-colonia {
-        -webkit-backdrop-filter: blur(4px) saturate(170%);
-        backdrop-filter: blur(4px) saturate(170%);
+        -webkit-backdrop-filter: blur(3px) saturate(170%);
+        backdrop-filter: blur(3px) saturate(170%);
         background-color: color-mix(in srgb, var(--paper) 55%, transparent);
         background-image: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 55%, rgba(255,255,255,0) 100%);
     }
     :root.dark #sugerencias-colonia {
-        -webkit-backdrop-filter: blur(4px) saturate(140%);
-        backdrop-filter: blur(4px) saturate(140%);
+        -webkit-backdrop-filter: blur(3px) saturate(140%);
+        backdrop-filter: blur(3px) saturate(140%);
         background-color: color-mix(in srgb, var(--paper) 62%, transparent);
         background-image: linear-gradient(180deg, color-mix(in srgb, var(--paper) 45%, transparent) 0%, color-mix(in srgb, var(--paper) 15%, transparent) 55%, transparent 100%);
     }
@@ -617,14 +617,14 @@ tailwind.config = {
         /* mismo tinte que el botón y el menú (modo claro) */
         background-color: rgba(184,192,207,0.48);
         background-image: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 40%);
-        -webkit-backdrop-filter: blur(6px) saturate(170%);
-        backdrop-filter: blur(6px) saturate(170%);
+        -webkit-backdrop-filter: blur(4px) saturate(170%);
+        backdrop-filter: blur(4px) saturate(170%);
     }
     :root.dark .mitosis-vidrio {
         background-color: color-mix(in srgb, var(--paper) 40%, transparent);
         background-image: linear-gradient(180deg, color-mix(in srgb, var(--paper) 25%, transparent) 0%, transparent 100%);
-        -webkit-backdrop-filter: blur(6px) saturate(140%);
-        backdrop-filter: blur(6px) saturate(140%);
+        -webkit-backdrop-filter: blur(4px) saturate(140%);
+        backdrop-filter: blur(4px) saturate(140%);
     }
     /* Canto de luz del objeto unido (mismo contorno) */
     .mitosis-canto { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; overflow: visible; }
@@ -674,8 +674,8 @@ tailwind.config = {
         background-color: color-mix(in srgb, var(--card) 70%, transparent);
         background-image:
             linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 40%);
-        -webkit-backdrop-filter: blur(6px) saturate(170%);
-        backdrop-filter: blur(6px) saturate(170%);
+        -webkit-backdrop-filter: blur(4px) saturate(170%);
+        backdrop-filter: blur(4px) saturate(170%);
         border: 1px solid rgba(255,255,255,0.65);
         box-shadow:
             0 18px 50px rgba(20,25,40,0.12);
@@ -956,7 +956,7 @@ tailwind.config = {
 <button class="btn-secondary w-full rounded-lg py-3 font-body-lg text-body-lg" data-i18n="btn_avisar" onclick="avisarCobertura()">Avísenme cuando llegue</button>
 </div>
 </div>
-<button class="btn-primary w-full rounded-lg py-3 font-body-lg text-body-lg" data-i18n="btn_verificar" onclick="verificarCobertura()">Verificar cobertura</button>
+<button class="btn-primary w-full rounded-lg py-3 font-body-lg text-body-lg" data-i18n="btn_verificar" onclick="verificarCobertura()">Verificar conexión</button>
 <div class="flex items-center gap-3 my-5">
 <span class="h-px flex-1 bg-line"></span>
 <span class="font-label text-label text-ink-soft" data-i18n="o_bien">o bien</span>
@@ -1143,7 +1143,7 @@ const I18N = {
     step2_placeholder: "Ej. Puerto Juárez, Supermanzana 103 o Región 227",
     sin_cobertura_texto: "Déjanos tus datos y te avisamos en cuanto lleguemos a tu zona.",
     placeholder_nombre: "Nombre", placeholder_tel: "Teléfono / WhatsApp",
-    btn_avisar: "Avísenme cuando llegue", btn_verificar: "Verificar cobertura",
+    btn_avisar: "Avísenme cuando llegue", btn_verificar: "Verificar conexión",
     alert_escribe_colonia: "Escribe tu colonia o número de supermanzana/región.",
     alert_nombre_tel: "Necesitamos tu nombre y teléfono para poder avisarte.",
     cobertura_positiva: '¡Buenas noticias! Sí tenemos cobertura en {zona}.',
@@ -1493,7 +1493,12 @@ function mapaLente(w, h, r, borde, soloAbajo, canto, franja){
   const img = ctx.createImageData(w, h);
   const d = img.data;
   const hx = w / 2, hy = h / 2;
-  r = Math.min(r, hx, hy);
+  // Si el radio de la esquina es menor que el ancho del canto, el borde
+  // interior de la franja salía en ángulo recto y el efecto no seguía la
+  // curva. Se calcula con un radio de al menos 1.5× el canto: la franja
+  // queda redondeada en toda su anchura (lo que sobra fuera del radio real
+  // lo recorta el propio border-radius del elemento).
+  r = Math.min(Math.max(r, borde * 1.5), hx, hy);
   for(let y = 0; y < h; y++){
     for(let x = 0; x < w; x++){
       const px = x + 0.5 - hx, py = y + 0.5 - hy;
@@ -1564,7 +1569,7 @@ function actualizaLente(el){
     '<feBlend in="cRG" in2="cB" mode="screen" result="refractado"/>' +
     // El desenfoque va DESPUÉS de la distorsión (por eso no está en el CSS
     // cuando hay lente): la refracción se calcula sobre el fondo nítido.
-    '<feGaussianBlur in="refractado" stdDeviation="' + (el.id === 'sugerencias-colonia' ? 4 : 6) + '" edgeMode="duplicate" color-interpolation-filters="sRGB" result="desenfocado"/>' +
+    '<feGaussianBlur in="refractado" stdDeviation="' + (el.id === 'sugerencias-colonia' ? 3 : 4) + '" edgeMode="duplicate" color-interpolation-filters="sRGB" result="desenfocado"/>' +
     // Resultado 100 % opaco: si el desenfoque deja la orilla semitransparente
     // (Chrome con GPU no siempre respeta edgeMode), por ahí se asomaba el
     // fondo nítido sin filtrar. Con alfa = 1 la orilla queda desenfocada.
